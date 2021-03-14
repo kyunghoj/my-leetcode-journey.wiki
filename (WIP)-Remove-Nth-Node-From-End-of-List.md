@@ -1,5 +1,5 @@
-풀이: 2021년 3월 13일
-기록: 2021년 3월 14일
+* 풀이: 2021년 3월 13일
+* 기록: 2021년 3월 14일
 
 저는 LeetCode Explore에서 Introduction to Data Strucutre 과정을 따라가고 있기에 https://leetcode.com/explore/learn/card/linked-list/214/two-pointer-technique/1296/ 에서 풀었지만, 원래 문제는 https://leetcode.com/problems/remove-nth-node-from-end-of-list/ 에 있습니다.
 
@@ -22,11 +22,31 @@ slow.next = slow.next.next;
 ```
 
 위와 같이 처리했을 때 문제의 조건에 맞게 되려면, `[1, 2, 3, 4, 5]` 가 주어지고 `n = 2`인 예제에서
-`slow`는 3, `fast` 는 5를 가리키고 있어야 합니다. 
-즉, `fast`가 연결 리스트의 끝에 닿았을 때, `slow`가 끝에서 `n` 번째 노드를 가리키도록 할 수 있을 것 같습니다.
+`slow`는 3, `fast` 는 5를 지나 `null` 이어야 합니다. 
+즉, `fast`가 연결 리스트의 끝에 도달했을 때, `slow`가 끝에서 `n+1` 번째 노드를 가리키도록 하면 됩니다.
 
+그리고 한 가지 더 신경써야 할 점은, 우리는 연결 리스트의 head를 리턴해야 하는데, 제거 대상인 노드가 원래 연결 리스트의 head일 수도 있다는 것입니다. 따라서 다음과 같이, 주어진 head 를 `next`로 가리키는 `ListNode`를 만듭니다.
 
+```java
+ListNode dummyHead = new ListNode(0);
+dummyHead.next = head;
+```
 
+그리고 `slow`와 `fast` 모두 `dummyHead`로 부터 시작하고, `fast`는 `slow` 보다 `n+1` 앞서는 노드를 가리키게 합니다. 
+
+```java
+slow = fast = dummyHead;
+
+for (int i = 1; i <= (n+1); i++) {
+    fast = fast.next;
+}
+```
+
+참고로, 문제에서 주어지는 `n`이 연결 리스트 전체의 길이인 `sz` 보다 작거나 같다는 것이 보장되기 때문에 위와 같은 `for` 문을 작성할 수 있습니다. 
+위 `for` 문을 마치고 나면, `fast`는 `slow`보다 `n+1` 개 앞서게 됩니다.
+
+따라서, `slow`와 `fast`를 계속 진행시키다가, `fast`가 `null`을 가리키게 되면, `slow.next` 노드를 제거하면 됩니다. 
+아래와 같이 최종 답안을 작성할 수 있습니다.
 
 ```java
 /**
@@ -41,6 +61,24 @@ slow.next = slow.next.next;
  */
 class Solution {
     public ListNode removeNthFromEnd(ListNode head, int n) {
+        ListNode dummyHead = new ListNode(0);
+        dummyHead.next = head;
+
+        ListNode slow = dummyHead;
+        ListNode fast = dummyHead;
+
+        for (int i = 1; i <= (n+1); i++) {
+            fast = fast.next;
+        }
+
+         while (fast != null) {
+            slow = slow.next;
+            fast = fast.next;
+         }
+
+         slow.next = slow.next.next;
+
+         return dummyHead.next;
     }
 }
 ```
