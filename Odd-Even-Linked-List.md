@@ -8,6 +8,8 @@ https://leetcode.com/problems/odd-even-linked-list/
 `oddList`와 `evenList`를 만든다. 그리고 주어진 연결 리스트를 순회하면서, 홀수번째는 `oddList`에, 짝수번째는 `evenList`에 연결한다 (노드의 `val`을 복사하는 것이 아님!) 
 개념적으로, 그러니까 그림을 그려 보면 쉬운데, 노드의 `next`를 계속 바꾸어 주는 것이라서, 구현이 좀 tricky 하다(고 하면 멍청하다는 소리를 들을 것 같긴 하지만, 솔직히 그러하다). 
 
+와 같이 생각해서 다음과 같이 풀어서 Accepted 되었다.
+
 ```java
 /**
  * Definition for singly-linked list.
@@ -43,3 +45,5 @@ class Solution {
     }
 }
 ```
+
+하지만 Solution과 비교해 보니 군더더기가 너무 많다. 괴롭지만, Accepted 되더라도 한 번 다시 review and revise 하는 습관이 필요하다. 
