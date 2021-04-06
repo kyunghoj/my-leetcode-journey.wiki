@@ -16,7 +16,6 @@ Project -> 속성 -> 구성 속성 -> 링커 -> 시스템 -> 하위 시스템 ->
 
 출처: https://bloodstrawberry.tistory.com/5?category=947704 [피로물든딸기의 라이브러리]
 
-출처: https://bloodstrawberry.tistory.com/5?category=947704 [피로물든딸기의 라이브러리]
 ## 표준 출력을 화면이 아닌 파일로 받기
 
 1. Project -> 속성 -> 구성 속성 -> 디버깅 - 명령 인수 에 ">output.txt" 를 입력한다. 
